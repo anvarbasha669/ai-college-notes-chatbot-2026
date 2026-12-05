@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Chatbot for College Notes</title>
+<style>
+:root{--bg:#f4f7fb;--card:#fff;--primary:#2457c5;--text:#172033;--muted:#667085}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:var(--text)}
+header{background:var(--primary);color:#fff;padding:22px 16px;text-align:center}
+header h1{font-size:1.45rem;margin:0 0 8px}header p{margin:0;font-size:.95rem}
+main{max-width:850px;margin:20px auto;padding:0 12px}
+.panel{background:var(--card);border-radius:14px;box-shadow:0 4px 18px #17203312;overflow:hidden}
+#chat{height:55vh;min-height:300px;overflow-y:auto;padding:16px}
+.msg{padding:11px 13px;margin:9px 0;border-radius:12px;max-width:90%;white-space:pre-wrap;line-height:1.45}
+.bot{background:#edf2ff;margin-right:auto}.user{background:#d9fbe8;margin-left:auto}
+form{display:flex;gap:8px;padding:12px;border-top:1px solid #e7eaf0}
+input{flex:1;min-width:0;padding:13px;border:1px solid #cbd2df;border-radius:9px;font-size:1rem}
+button{border:0;border-radius:9px;background:var(--primary);color:white;padding:0 18px;font-size:1rem;cursor:pointer}
+.examples{padding:14px 16px;color:var(--muted);font-size:.9rem}.chip{border:1px solid #cbd6f4;background:#f6f8ff;color:#244da5;border-radius:20px;padding:7px 10px;margin:5px 4px 0 0;cursor:pointer}
+footer{text-align:center;color:var(--muted);font-size:.82rem;padding:15px}
+</style>
+</head>
+<body>
+<header><h1>AI Chatbot for College Notes</h1><p>Ask questions from sample college notes</p></header>
+<main>
+<div class="panel">
+<div id="chat" aria-live="polite">
+<div class="msg bot">Hello! 👋 Ask me about Python, DBMS, or Artificial Intelligence. This demo answers from the sample notes included in this project.</div>
+</div>
+<form id="form"><input id="question" placeholder="Type your question..." autocomplete="off" required><button type="submit">Send</button></form>
+<div class="examples">Try a question:
+<button class="chip" type="button" data-q="What is Python?">What is Python?</button>
+<button class="chip" type="button" data-q="What is DBMS?">What is DBMS?</button>
+<button class="chip" type="button" data-q="What is Artificial Intelligence?">What is AI?</button>
+<button class="chip" type="button" data-q="Explain machine learning">Machine learning</button>
+</div>
+</div>
+<footer>Student project prototype • Answers are based on built-in sample notes, not a live AI service.</footer>
+</main>
+<script>
+const notes = [
+{keys:["python","programming language"],answer:"Python is a high-level, general-purpose programming language. It is known for readable syntax and is used in web development, automation, data science, and AI."},
+{keys:["dbms","database management"],answer:"A Database Management System (DBMS) is software used to create, store, organize, retrieve, and manage data in a database. Examples include MySQL, PostgreSQL, and Oracle Database."},
+{keys:["artificial intelligence","what is ai"," ai"],answer:"Artificial Intelligence (AI) is a field of computing that builds systems able to perform tasks that usually require human intelligence, such as understanding language, recognizing patterns, and making predictions."},
+{keys:["machine learning","ml"],answer:"Machine Learning (ML) is a branch of AI in which a computer learns patterns from data to make predictions or decisions without being explicitly programmed for every case."},
+{keys:["html"],answer:"HTML (HyperText Markup Language) structures the content of web pages using elements such as headings, paragraphs, links, and forms."},
+{keys:["help","what can you answer","topics"],answer:"I can answer sample-note questions about Python, DBMS, Artificial Intelligence, Machine Learning, and HTML. Try asking 'What is Python?'."}
+];
+function respond(q){
+ const text=q.toLowerCase();
+ const found=notes.find(n=>n.keys.some(k=>text.includes(k)));
+ return found ? found.answer : "I couldn't find that in the sample notes. Try asking about Python, DBMS, Artificial Intelligence, Machine Learning, or HTML. You can expand notes.js or the notes list in index.html with your own syllabus topics.";
+}
+const chat=document.getElementById("chat"), input=document.getElementById("question");
+function add(text,who){const d=document.createElement("div");d.className="msg "+who;d.textContent=text;chat.appendChild(d);chat.scrollTop=chat.scrollHeight;}
+function ask(q){if(!q.trim())return;add(q,"user");add(respond(q),"bot");input.value="";input.focus();}
+document.getElementById("form").addEventListener("submit",e=>{e.preventDefault();ask(input.value);});
+document.querySelectorAll(".chip").forEach(b=>b.addEventListener("click",()=>ask(b.dataset.q)));
+</script>
+</body>
+</html>
